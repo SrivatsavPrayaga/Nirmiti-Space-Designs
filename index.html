@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghar Guru — Find people who build & design in Hyderabad</title>
+<meta name="description" content="Find nearby architects, interior designers, civil contractors and structural engineers in Hyderabad. Free to browse, call or WhatsApp directly. Post what you need and let specialists come to you.">
+<meta name="theme-color" content="#17263A">
+
+<!-- Open Graph / share previews -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ghar Guru — Find people who build & design in Hyderabad">
+<meta property="og:description" content="Architects, interior designers, contractors & engineers near you in Hyderabad. Free to browse. Call or WhatsApp directly.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ghar Guru — Hyderabad's building & interiors directory">
+<meta name="twitter:description" content="Find nearby architects, designers, contractors & engineers. Free to browse. Call or WhatsApp directly.">
+<meta name="twitter:image" content="og-image.png">
+
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2317263A'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23C68A2E' font-family='Georgia,serif'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2317263A'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23C68A2E' font-family='Georgia,serif'%3EG%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#17263A; --ink-2:#233B57; --paper:#F4EFE4; --paper-2:#EAE2D2;
+    --card:#FFFFFF; --ochre:#C68A2E; --ochre-dark:#9C6C1F; --slate:#5B6B7C;
+    --line:#DCD3BE; --good:#3F7A5B;
+    box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:inherit;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;}
+  body{background:var(--paper);color:var(--ink);font-family:'Work Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;}
+  h1,h2,.serif{font-family:'Fraunces',Georgia,serif;}
+  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace;}
+  a{color:inherit;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+
+  .hero{
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 26px),
+      linear-gradient(160deg, var(--ink), var(--ink-2));
+    color:#F4EFE4;
+    padding:calc(48px + env(safe-area-inset-top,0px)) 0 60px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:26px;}
+  .brand .mark{width:38px;height:38px;border-radius:9px;background:var(--ochre);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:22px;flex:none;}
+  .brand span.name{font-family:'Fraunces';font-size:1.3rem;font-weight:600;}
+
+  .hero h1{font-size:2.5rem;line-height:1.15;font-weight:600;margin:0 0 16px;max-width:14ch;}
+  .hero p.lead{font-size:1.08rem;color:#C9D2DD;max-width:44ch;margin:0 0 30px;}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:11px;padding:15px 24px;font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--ochre);color:var(--ink);}
+  .btn-outline{background:transparent;color:#F4EFE4;border:1.5px solid rgba(244,239,228,.4);}
+  .tag-line{font-family:'IBM Plex Mono';font-size:.78rem;letter-spacing:.4px;color:#9FB0BF;}
+
+  section{padding:52px 0;}
+  .features{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:560px){.features{grid-template-columns:1fr;}}
+  .feature{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ochre);border-radius:14px;padding:20px;}
+  .feature:nth-child(2){border-left-color:#3D6C93;}
+  .feature:nth-child(3){border-left-color:#B4482F;}
+  .feature:nth-child(4){border-left-color:var(--good);}
+  .feature h3{margin:0 0 8px;font-size:1.05rem;font-weight:600;}
+  .feature p{margin:0;color:var(--slate);font-size:.9rem;}
+
+  .steps{counter-reset:step;}
+  .step{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);}
+  .step:last-child{border-bottom:none;}
+  .step .num{
+    counter-increment:step;flex:none;width:34px;height:34px;border-radius:50%;
+    background:var(--ink);color:var(--ochre);display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono';font-weight:600;
+  }
+  .step .num::before{content:counter(step);}
+  .step h4{margin:0 0 4px;font-size:.98rem;font-weight:600;}
+  .step p{margin:0;color:var(--slate);font-size:.88rem;}
+
+  .cats-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px;}
+  .cats-list span{background:var(--paper-2);border-radius:20px;padding:8px 14px;font-size:.82rem;font-weight:600;color:var(--ink);}
+
+  .share-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;}
+  .share-box h3{margin:0 0 6px;font-size:1.1rem;}
+  .share-box p{color:var(--slate);font-size:.88rem;margin:0 0 18px;}
+  .share-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+  .share-btn{
+    display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:11px 18px;font-size:.88rem;font-weight:600;
+    border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;
+  }
+  .share-btn.wa{background:var(--good);border-color:var(--good);color:#fff;}
+  #copy-toast{
+    display:inline-block;margin-top:12px;font-size:.8rem;color:var(--good);font-weight:600;opacity:0;transition:opacity .2s;
+  }
+  #copy-toast.show{opacity:1;}
+
+  footer{padding:34px 0 60px;text-align:center;color:var(--slate);font-size:.78rem;}
+  footer .mono{display:block;margin-top:6px;}
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){--paper:#141B24; --card:#1C2530; --line:#2E3A46; --slate:#93A2AF; --ink:#F0EFE9; --paper-2:#1D2833;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="brand"><span class="mark">G</span><span class="name">Ghar Guru</span></div>
+      <h1>Find people who build &amp; design, near you.</h1>
+      <p class="lead">Architects, interior designers, civil contractors and structural engineers across Hyderabad — searchable by area, one tap to call or WhatsApp.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="app.html">Open Ghar Guru →</a>
+        <a class="btn btn-outline" href="#how">How it works</a>
+      </div>
+      <p class="tag-line">FREE TO BROWSE · NO APP STORE NEEDED · ADD TO HOME SCREEN FROM YOUR BROWSER</p>
+      <p class="tag-line" style="margin-top:10px;"><a href="nirmiti.html" style="color:#F4EFE4;text-decoration:underline;">By Nirmiti Space Design →</a></p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2 class="serif" style="font-size:1.5rem;margin:0 0 6px;">Two sides, one place</h2>
+      <p style="color:var(--slate);font-size:.92rem;margin:0 0 24px;">Whether you're planning work or looking for your next client.</p>
+      <div class="features">
+        <div class="feature">
+          <h3>Search near you</h3>
+          <p>Filter by category and let Ghar Guru sort results by distance using your phone's location.</p>
+        </div>
+        <div class="feature">
+          <h3>Call or WhatsApp instantly</h3>
+          <p>Every listing has one-tap Call and WhatsApp buttons — no sign-up wall to reach someone.</p>
+        </div>
+        <div class="feature">
+          <h3>List your work, free</h3>
+          <p>Specialists can add their company, area and phone number and start getting found.</p>
+        </div>
+        <div class="feature">
+          <h3>Post what you need</h3>
+          <p>Planning a project? Post your requirement and let specialists reach out to you instead.</p>
+        </div>
+      </div>
+      <div class="cats-list">
+        <span>Interior Designers</span><span>Architects</span><span>Civil Contractors</span><span>Structural Engineers</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 class="serif" style="font-size:1.5rem;margin:0 0 20px;">How it works</h2>
+      <div class="steps">
+        <div class="step"><div class="num"></div><div><h4>Sign in with your phone</h4><p>A quick OTP check — no passwords to remember.</p></div></div>
+        <div class="step"><div class="num"></div><div><h4>Search or post</h4><p>Look for a specialist near you, or post what you need and let them find you.</p></div></div>
+        <div class="step"><div class="num"></div><div><h4>Connect directly</h4><p>Call or message on WhatsApp straight from the listing — no middleman.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="share-box">
+        <h3 class="serif">Know someone planning a project?</h3>
+        <p>Share Ghar Guru with them — it takes a second.</p>
+        <div class="share-row">
+          <a class="share-btn wa" id="wa-share" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="share-btn" id="copy-link-btn">Copy link</button>
+        </div>
+        <span id="copy-toast">Link copied</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      Ghar Guru is an early build focused on Hyderabad — feedback welcome.
+      <span class="mono">Made for people who'd rather call than scroll.</span>
+      <span class="mono">Built by <a href="nirmiti.html" style="text-decoration:underline;">Nirmiti Space Design</a>.</span>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    var url = location.href.replace(/index\.html?$/,'');
+    var waLink = document.getElementById('wa-share');
+    waLink.href = 'https://wa.me/?text=' + encodeURIComponent('Found this for finding interior/construction specialists in Hyderabad — Ghar Guru: ' + url);
+
+    var copyBtn = document.getElementById('copy-link-btn');
+    var toast = document.getElementById('copy-toast');
+    copyBtn.addEventListener('click', function(){
+      var doCopy = function(){
+        toast.classList.add('show');
+        setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(doCopy).catch(doCopy);
+      } else {
+        doCopy();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghar Guru — Hyderabad Builders &amp; Designers</title>
+<meta name="theme-color" content="#17263A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ghar Guru">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2317263A'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23C68A2E' font-family='Georgia,serif'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2317263A'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23C68A2E' font-family='Georgia,serif'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Ghar%20Guru%20-%20Hyderabad%20Builders%20%26%20Designers","short_name":"Ghar%20Guru","start_url":".","display":"standalone","background_color":"%23F4EFE4","theme_color":"%2317263A","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' rx=\'20\' fill=\'%2317263A\'/%3E%3Ctext x=\'50\' y=\'68\' font-size=\'58\' text-anchor=\'middle\' fill=\'%23C68A2E\' font-family=\'Georgia,serif\'%3EG%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17263A;
+    --ink-2:#233B57;
+    --paper:#F4EFE4;
+    --paper-2:#EAE2D2;
+    --card:#FFFFFF;
+    --ochre:#C68A2E;
+    --ochre-dark:#9C6C1F;
+    --slate:#5B6B7C;
+    --line:#DCD3BE;
+    --good:#3F7A5B;
+    --bad:#B4482F;
+    --radius:14px;
+    font-size:16px;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:inherit;-webkit-tap-highlight-color:transparent;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;}
+  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+
+  #app{max-width:520px;margin:0 auto;min-height:100%;position:relative;padding-bottom:78px;background:var(--paper);}
+
+  /* ---------- header ---------- */
+  .topbar{
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 22px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 22px),
+      linear-gradient(160deg, var(--ink), var(--ink-2));
+    color:#F4EFE4;
+    padding:calc(18px + env(safe-area-inset-top,0px)) 20px 18px;
+    position:sticky; top:0; z-index:5;
+  }
+  .brand{display:flex;align-items:baseline;gap:9px;}
+  .brand .mark{
+    width:30px;height:30px;border-radius:7px;background:var(--ochre);
+    color:var(--ink);display:inline-flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:700;font-size:18px;flex:none;
+  }
+  .brand h1{margin:0;font-size:1.32rem;font-weight:600;letter-spacing:.2px;}
+  .tagline{margin:4px 0 0 39px;font-size:.82rem;color:#C9D2DD;}
+
+  /* ---------- screens ---------- */
+  .screen{display:none;padding:20px;animation:fade .18s ease;}
+  .screen.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* ---------- login ---------- */
+  .login-wrap{padding-top:8px;}
+  .login-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;}
+  .login-card h2{margin:0 0 6px;font-size:1.35rem;font-weight:600;}
+  .login-card p.sub{margin:0 0 20px;color:var(--slate);font-size:.92rem;line-height:1.5;}
+  label.field-label{display:block;font-size:.78rem;color:var(--slate);margin-bottom:6px;font-weight:500;}
+  .phone-row{display:flex;gap:8px;margin-bottom:14px;}
+  .phone-row .cc{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:10px;
+    padding:0 12px;display:flex;align-items:center;font-family:'IBM Plex Mono';font-size:.95rem;color:var(--ink);flex:none;
+  }
+  input[type=text],input[type=tel]{
+    width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 14px;
+    font-size:1rem;background:#fff;color:var(--ink);font-family:'IBM Plex Mono',monospace;
+  }
+  input[type=text]:focus,input[type=tel]:focus,select:focus,textarea:focus{outline:2px solid var(--ochre);outline-offset:1px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:none;border-radius:10px;padding:13px 18px;font-size:.98rem;font-weight:600;
+    cursor:pointer;width:100%;
+  }
+  .btn-primary{background:var(--ink);color:#F4EFE4;}
+  .btn-primary:active{background:var(--ink-2);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .btn-outline-good{background:transparent;color:var(--good);border:1.5px solid var(--good);}
+  .btn-solid-good{background:var(--good);color:#fff;}
+  .btn:disabled{opacity:.45;}
+  .link-btn{background:none;border:none;color:var(--ochre-dark);font-weight:600;font-size:.88rem;cursor:pointer;padding:10px 0;width:100%;text-align:center;}
+
+  .otp-demo-box{
+    margin-top:14px;background:#FBF3E3;border:1px dashed var(--ochre);border-radius:10px;
+    padding:12px 14px;font-size:.82rem;color:#6B4A12;line-height:1.5;
+  }
+  .otp-demo-box .code{font-family:'IBM Plex Mono';font-size:1.15rem;font-weight:600;letter-spacing:3px;color:var(--ink);}
+  .otp-inputs{display:flex;gap:8px;margin-bottom:14px;}
+  .otp-inputs input{text-align:center;letter-spacing:4px;font-size:1.2rem;}
+
+  /* ---------- search / home ---------- */
+  .search-bar{display:flex;gap:8px;margin-bottom:14px;}
+  .search-bar input{flex:1;font-family:'Work Sans';}
+  .loc-btn{
+    flex:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+    padding:0 14px;font-size:.85rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;
+  }
+  .loc-btn.active{background:var(--good);border-color:var(--good);color:#fff;}
+  .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none;}
+  .cats::-webkit-scrollbar{display:none;}
+  .cat-chip{
+    flex:none;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;
+    font-size:.82rem;font-weight:600;color:var(--slate);cursor:pointer;white-space:nowrap;
+  }
+  .cat-chip.on{background:var(--ink);border-color:var(--ink);color:#F4EFE4;}
+
+  .segmented{display:flex;background:var(--paper-2);border-radius:11px;padding:4px;margin-bottom:14px;}
+  .segmented button{
+    flex:1;border:none;background:none;padding:10px 6px;border-radius:8px;font-size:.83rem;font-weight:600;
+    color:var(--slate);cursor:pointer;
+  }
+  .segmented button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(23,38,58,.12);}
+
+  .listing.is-need{border-left-color:var(--good);}
+  .need-badge{
+    display:inline-block;background:var(--good);color:#fff;font-size:.62rem;font-weight:700;
+    padding:2px 7px;border-radius:20px;font-family:'IBM Plex Mono';letter-spacing:.3px;margin-left:6px;vertical-align:2px;
+  }
+  .demo-badge{
+    display:inline-block;background:var(--paper-2);color:var(--slate);font-size:.62rem;font-weight:700;
+    padding:2px 7px;border-radius:20px;font-family:'IBM Plex Mono';letter-spacing:.3px;margin-left:6px;vertical-align:2px;
+  }
+  .budget{font-size:.84rem;color:var(--ink);margin:2px 0;font-weight:500;}
+  .desc-line{font-size:.83rem;color:var(--slate);margin:6px 0 10px;line-height:1.45;}
+
+  .result-count{font-size:.78rem;color:var(--slate);margin:0 0 12px;font-family:'IBM Plex Mono';}
+
+  .listing{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 16px 14px;margin-bottom:12px;border-left:4px solid var(--ochre);position:relative;
+  }
+  .listing[data-cat="architect"]{border-left-color:#3D6C93;}
+  .listing[data-cat="contractor"]{border-left-color:#B4482F;}
+  .listing[data-cat="engineer"]{border-left-color:#3F7A5B;}
+  .listing-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;}
+  .listing h3{margin:0;font-size:1.06rem;font-weight:600;line-height:1.3;}
+  .cat-tag{
+    font-family:'IBM Plex Mono';font-size:.66rem;font-weight:600;color:var(--slate);
+    letter-spacing:.3px;margin-top:3px;display:block;
+  }
+  .dist{font-family:'IBM Plex Mono';font-size:.78rem;color:var(--ochre-dark);font-weight:600;white-space:nowrap;flex:none;}
+  .addr{font-size:.84rem;color:var(--slate);margin:8px 0 2px;line-height:1.4;}
+  .rating{font-size:.78rem;color:var(--slate);margin-bottom:12px;}
+  .rating .star{color:var(--ochre);}
+  .listing-actions{display:flex;gap:8px;}
+  .listing-actions a,.listing-actions button{flex:1;text-decoration:none;font-size:.85rem;padding:10px;border-radius:9px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;}
+  .call-btn{background:var(--ink);color:#F4EFE4;}
+  .wa-btn{background:#fff;color:var(--good);border:1.5px solid var(--good);}
+  .empty-state{text-align:center;padding:50px 20px;color:var(--slate);}
+  .empty-state .serif{font-size:1.2rem;color:var(--ink);margin-bottom:6px;}
+
+  /* ---------- add listing ---------- */
+  .form-block{margin-bottom:14px;}
+  select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:.95rem;font-family:'Work Sans';background:#fff;color:var(--ink);}
+  textarea{resize:vertical;min-height:80px;}
+  .note-box{background:var(--paper-2);border-radius:10px;padding:12px 14px;font-size:.8rem;color:var(--slate);line-height:1.5;margin-bottom:18px;}
+  .my-listing-card{background:#fff;border:1px solid var(--good);border-radius:var(--radius);padding:16px;margin-bottom:16px;}
+  .badge-live{display:inline-block;background:var(--good);color:#fff;font-size:.66rem;font-weight:700;padding:3px 8px;border-radius:20px;font-family:'IBM Plex Mono';letter-spacing:.3px;margin-bottom:8px;}
+
+  /* ---------- profile ---------- */
+  .profile-hero{text-align:center;padding:18px 0 22px;}
+  .avatar{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--ochre);display:flex;align-items:center;justify-content:center;font-family:'Fraunces';font-size:1.6rem;font-weight:600;margin:0 auto 12px;}
+  .info-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:.9rem;}
+  .info-row span:first-child{color:var(--slate);}
+  .info-row span:last-child{font-family:'IBM Plex Mono';font-weight:500;}
+
+  /* ---------- ad slot ---------- */
+  .ad-slot{
+    border:1px dashed var(--line);border-radius:10px;padding:14px;text-align:center;
+    color:var(--slate);font-size:.72rem;margin:6px 0 16px;font-family:'IBM Plex Mono';letter-spacing:.3px;
+  }
+
+  /* ---------- bottom nav ---------- */
+  .bottomnav{
+    position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;
+    background:#fff;border-top:1px solid var(--line);display:flex;
+    padding-bottom:env(safe-area-inset-bottom,0px);z-index:6;
+  }
+  .navbtn{flex:1;background:none;border:none;padding:11px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--slate);font-size:.68rem;font-weight:600;cursor:pointer;}
+  .navbtn.on{color:var(--ink);}
+  .navbtn svg{width:21px;height:21px;}
+  .navbtn.on svg{stroke:var(--ochre-dark);}
+
+  .toast{
+    position:fixed;left:50%;bottom:92px;transform:translateX(-50%);
+    background:var(--ink);color:#F4EFE4;padding:11px 18px;border-radius:24px;
+    font-size:.85rem;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+    max-width:88%;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,-6px);}
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#141B24; --paper-2:#1D2833; --card:#1C2530; --line:#2E3A46; --slate:#93A2AF; --ink:#F0EFE9;
+    }
+    :root:not([data-theme="light"]) input, :root:not([data-theme="light"]) select, :root:not([data-theme="light"]) textarea{background:#1C2530;color:#F0EFE9;}
+    :root:not([data-theme="light"]) .call-btn{color:#141B24;}
+    :root:not([data-theme="light"]) .cat-chip{color:#C9D2DD;}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="topbar">
+    <div class="brand"><span class="mark">G</span><h1>Ghar Guru</h1></div>
+    <p class="tagline">Find people who build &amp; design, near you in Hyderabad</p>
+    <p class="tagline" style="margin-top:2px;"><a href="nirmiti.html" style="text-decoration:underline;">by Nirmiti Space Design</a></p>
+  </div>
+
+  <!-- LOGIN -->
+  <section class="screen active" id="screen-login">
+    <div class="login-wrap">
+      <div class="login-card" id="login-step-phone">
+        <h2>Sign in with your phone</h2>
+        <p class="sub">We'll send a one-time code to verify it's you. Your number is only used for login and for specialists to follow up with you.</p>
+        <label class="field-label">Mobile number</label>
+        <div class="phone-row">
+          <div class="cc">+91</div>
+          <input type="tel" id="phone-input" inputmode="numeric" maxlength="10" placeholder="98765 43210">
+        </div>
+        <button class="btn btn-primary" id="send-otp-btn">Send OTP</button>
+        <button class="link-btn" id="skip-login-btn">Browse without signing in</button>
+      </div>
+
+      <div class="login-card" id="login-step-otp" style="display:none;margin-top:14px;">
+        <h2>Enter the code</h2>
+        <p class="sub">Sent to <span class="mono" id="otp-phone-display"></span></p>
+        <div class="otp-demo-box">
+          This build has no SMS/WhatsApp provider connected yet, so here is the code it would have sent: <span class="code" id="demo-otp-code">0000</span>
+        </div>
+        <br>
+        <label class="field-label">6-digit code</label>
+        <input type="tel" id="otp-input" inputmode="numeric" maxlength="6" placeholder="••••••" style="margin-bottom:14px;">
+        <button class="btn btn-primary" id="verify-otp-btn">Verify &amp; continue</button>
+        <button class="link-btn" id="back-to-phone-btn">Change number</button>
+      </div>
+
+      <div class="login-card" id="login-step-profile" style="display:none;margin-top:14px;">
+        <h2>A couple more details</h2>
+        <p class="sub">So specialists know who's asking.</p>
+        <div class="form-block">
+          <label class="field-label">Your name</label>
+          <input type="text" id="name-input" placeholder="Full name">
+        </div>
+        <div class="form-block">
+          <label class="field-label">Looking for (optional)</label>
+          <select id="need-input">
+            <option value="">Not sure yet</option>
+            <option value="designer">Interior Designer</option>
+            <option value="architect">Architect</option>
+            <option value="contractor">Civil Contractor</option>
+            <option value="engineer">Structural Engineer</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="finish-login-btn">Start browsing</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME / SEARCH -->
+  <section class="screen" id="screen-home">
+    <div class="segmented" id="browse-mode-toggle">
+      <button class="on" data-mode="specialists">Find a specialist</button>
+      <button data-mode="requirements">Client requirements</button>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Search name or area…">
+      <button class="loc-btn" id="loc-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Near me</button>
+    </div>
+    <div class="cats" id="cats"></div>
+    <p class="result-count" id="result-count"></p>
+    <div id="listings"></div>
+  </section>
+
+  <!-- ADD LISTING -->
+  <section class="screen" id="screen-add">
+    <h2 class="serif" style="margin:0 0 4px;font-size:1.3rem;" id="post-heading">Post</h2>
+    <p style="color:var(--slate);font-size:.86rem;margin:0 0 18px;" id="post-subheading">Reach the right people, either way.</p>
+
+    <div class="segmented" id="post-mode-toggle">
+      <button class="on" data-mode="offer">I offer a service</button>
+      <button data-mode="need">I need work done</button>
+    </div>
+
+    <!-- OFFER A SERVICE (specialist) -->
+    <div id="offer-mode-wrap">
+      <div id="my-listing-slot"></div>
+      <div id="add-form-wrap">
+        <div class="form-block">
+          <label class="field-label">Company / your name</label>
+          <input type="text" id="biz-name">
+        </div>
+        <div class="form-block">
+          <label class="field-label">Category</label>
+          <select id="biz-cat">
+            <option value="designer">Interior Designer</option>
+            <option value="architect">Architect</option>
+            <option value="contractor">Civil Contractor</option>
+            <option value="engineer">Structural Engineer</option>
+          </select>
+        </div>
+        <div class="form-block">
+          <label class="field-label">Area / locality in Hyderabad</label>
+          <input type="text" id="biz-area" placeholder="e.g. Madhapur, Kukatpally">
+        </div>
+        <div class="form-block">
+          <label class="field-label">Phone</label>
+          <input type="tel" id="biz-phone" inputmode="numeric" maxlength="10" placeholder="98765 43210">
+        </div>
+        <div class="form-block">
+          <label class="field-label">WhatsApp number (if different)</label>
+          <input type="tel" id="biz-wa" inputmode="numeric" maxlength="10" placeholder="Same as phone, or enter another">
+        </div>
+        <div class="form-block">
+          <label class="field-label">Short description (optional)</label>
+          <textarea id="biz-desc" placeholder="What you do, specialities, years of experience…"></textarea>
+        </div>
+        <div class="note-box">Saved on this device for this preview. A live version would store this centrally so it shows up for every visitor and can be reported or edited later.</div>
+        <button class="btn btn-primary" id="save-listing-btn">Publish listing</button>
+      </div>
+    </div>
+
+    <!-- NEED WORK DONE (client) -->
+    <div id="need-mode-wrap" style="display:none;">
+      <div id="my-requirement-slot"></div>
+      <div id="need-form-wrap">
+        <div class="form-block">
+          <label class="field-label">Your name</label>
+          <input type="text" id="need-name">
+        </div>
+        <div class="form-block">
+          <label class="field-label">What do you need?</label>
+          <select id="need-cat">
+            <option value="designer">Interior Designer</option>
+            <option value="architect">Architect</option>
+            <option value="contractor">Civil Contractor</option>
+            <option value="engineer">Structural Engineer</option>
+          </select>
+        </div>
+        <div class="form-block">
+          <label class="field-label">Area / locality in Hyderabad</label>
+          <input type="text" id="need-area" placeholder="e.g. Tolichowki, Kondapur">
+        </div>
+        <div class="form-block">
+          <label class="field-label">Budget (optional)</label>
+          <input type="text" id="need-budget" placeholder="e.g. ₹5–8 lakh, or still figuring out">
+        </div>
+        <div class="form-block">
+          <label class="field-label">Describe the work</label>
+          <textarea id="need-desc" placeholder="e.g. 3BHK full interiors, modular kitchen, ready to start next month…"></textarea>
+        </div>
+        <div class="form-block">
+          <label class="field-label">Phone (so specialists can reach you)</label>
+          <input type="tel" id="need-phone" inputmode="numeric" maxlength="10" placeholder="98765 43210">
+        </div>
+        <div class="note-box">Visible to specialists browsing "Client requirements" — on this device for this preview. A live version would publish it centrally so every specialist can see and respond, and let you take it down once you've hired someone.</div>
+        <button class="btn btn-primary" id="save-need-btn">Post requirement</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="screen" id="screen-profile">
+    <div class="profile-hero">
+      <div class="avatar" id="profile-initial">?</div>
+      <h2 class="serif" id="profile-name" style="margin:0 0 2px;font-size:1.2rem;"></h2>
+      <p class="mono" id="profile-phone" style="margin:0;color:var(--slate);font-size:.85rem;"></p>
+    </div>
+    <div class="info-row"><span>Looking for</span><span id="profile-need">—</span></div>
+    <div class="info-row"><span>Signed in via</span><span>Phone OTP (demo)</span></div>
+    <div class="info-row"><span>WhatsApp follow-ups</span><span id="profile-wa">Off</span></div>
+    <div style="margin-top:24px;">
+      <button class="btn btn-ghost" id="logout-btn">Sign out</button>
+    </div>
+    <div class="ad-slot" style="margin-top:24px;">SPONSORED SLOT · this is where a real ad network placement would render</div>
+  </section>
+
+  <div class="bottomnav" id="bottomnav" style="display:none;">
+    <button class="navbtn on" data-screen="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search</button>
+    <button class="navbtn" data-screen="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Post</button>
+    <button class="navbtn" data-screen="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Profile</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------------- seed data: real Hyderabad businesses ----------------
+  var SEED = [
+    {id:"d1",name:"GBK Interior Designers and PVC Cupboards",cat:"designer",area:"BN Reddy Nagar, Saroor Nagar East",phone:"9398039288",rating:5.0,lat:17.3454692,lng:78.5257067},
+    {id:"d2",name:"Livspace – Banjara Hills",cat:"designer",area:"Road No. 12, Banjara Hills",phone:"8047759118",rating:4.7,lat:17.4102898,lng:78.4377812},
+    {id:"d3",name:"DesignCafe Experience Centre",cat:"designer",area:"Road No. 12, Banjara Hills",phone:"8068065000",rating:4.7,lat:17.4077802,lng:78.4443192},
+    {id:"d4",name:"Livspace – Kukatpally",cat:"designer",area:"Pune Hwy, Kukatpally",phone:"8047759149",rating:4.8,lat:17.4900307,lng:78.408485},
+    {id:"d5",name:"Serene Interio",cat:"designer",area:"Patrika Nagar, Madhapur",phone:"9949250444",rating:4.9,lat:17.4471435,lng:78.3818912},
+    {id:"d6",name:"Luxor Interior Design Hyderabad",cat:"designer",area:"Kishan Bagh, Bhadurpura",phone:"8019251999",rating:5.0,lat:17.3586725,lng:78.4376586},
+    {id:"d7",name:"S A K Interiors",cat:"designer",area:"Pragathi Enclave, Miyapur",phone:"9032766612",rating:4.8,lat:17.5001969,lng:78.357109},
+    {id:"d8",name:"HomeLane Nallagandla",cat:"designer",area:"HUDA Layout, Nallagandla",phone:"9000313692",rating:4.9,lat:17.4654448,lng:78.3094425},
+
+    {id:"a1",name:"Architects in Hyderabad",cat:"architect",area:"Kakatiya Hills, Madhapur",phone:"7997181426",rating:4.9,lat:17.4440255,lng:78.3991533},
+    {id:"a2",name:"N S Associates",cat:"architect",area:"Banjara Hills Rd No. 3",phone:"9849023778",rating:4.9,lat:17.4269361,lng:78.4379603},
+    {id:"a3",name:"Shaik Architects",cat:"architect",area:"KPHB Colony, Kukatpally",phone:"8686301217",rating:4.9,lat:17.4936251,lng:78.4030615},
+    {id:"a4",name:"MDeepa Architects And Interiors",cat:"architect",area:"Puppalaguda, Manikonda",phone:"8309838138",rating:4.9,lat:17.3996512,lng:78.38735},
+    {id:"a5",name:"Raja Architects",cat:"architect",area:"Jayabheri Pine Valley, Gachibowli",phone:"4023006699",rating:4.8,lat:17.4287662,lng:78.3710227},
+    {id:"a6",name:"NA Architects (Niroop Associates)",cat:"architect",area:"East Avenue, Madhapur",phone:"6205936410",rating:4.5,lat:17.4509795,lng:78.391512},
+    {id:"a7",name:"Envision Landscape Architects",cat:"architect",area:"Kavuri Hills, Madhapur",phone:"9177821222",rating:4.9,lat:17.446712,lng:78.399676},
+    {id:"a8",name:"Genesis Planners Pvt. Ltd.",cat:"architect",area:"Road No. 92, Jubilee Hills",phone:"4066977777",rating:4.5,lat:17.4161095,lng:78.4165075},
+
+    {id:"c1",name:"Emaarat Constructions",cat:"contractor",area:"Hasnabad, Santosh Nagar",phone:"9700005953",rating:4.9,lat:17.3413675,lng:78.5029997},
+    {id:"c2",name:"PNK Constructions And Architects",cat:"contractor",area:"Eshwar Nagar Colony, Moula Ali",phone:"9493678153",rating:4.7,lat:17.4628825,lng:78.560796},
+    {id:"c3",name:"Nagarjuna Civil Contractor",cat:"contractor",area:"Shanthi Nagar, Kukatpally",phone:"9703395577",rating:4.9,lat:17.4858464,lng:78.4172428},
+    {id:"c4",name:"PJMR Constructions Pvt. Ltd.",cat:"contractor",area:"Vasant Vihar, Habsiguda",phone:"9849163122",rating:5.0,lat:17.4110227,lng:78.5445825},
+    {id:"c5",name:"Veerabhadra Construction Company",cat:"contractor",area:"Padmarao Nagar, Sitaphalmandi",phone:"9441247329",rating:4.9,lat:17.423671,lng:78.5147958},
+    {id:"c6",name:"Al Noor Construction",cat:"contractor",area:"Hussaini Alam",phone:"8688024553",rating:4.9,lat:17.3631313,lng:78.4663725},
+    {id:"c7",name:"ASKV Constructions",cat:"contractor",area:"Adarsh Nagar, near IDPL",phone:"7976052501",rating:5.0,lat:17.4883295,lng:78.4461436},
+    {id:"c8",name:"NJR Constructions Pvt. Ltd.",cat:"contractor",area:"Srinagar Colony, Banjara Hills",phone:"9848861500",rating:4.8,lat:17.4296227,lng:78.429486},
+
+    {id:"e1",name:"Zaki & Associates",cat:"engineer",area:"Liberty Junction, Himayatnagar",phone:"4023224772",rating:4.7,lat:17.406077,lng:78.4783291},
+    {id:"e2",name:"Megatech Engineering Consultants",cat:"engineer",area:"Hakimpet Rd, Toli Chowki",phone:"9441783464",rating:5.0,lat:17.4005833,lng:78.4173935},
+    {id:"e3",name:"Matrix Civil & Structural Engineers",cat:"engineer",area:"Abids Road, Basheer Bagh",phone:"9032322881",rating:4.6,lat:17.3950615,lng:78.4760077},
+    {id:"e4",name:"SAC Engineers Pvt. Ltd.",cat:"engineer",area:"Gouthami Nagar, Chanda Nagar",phone:"9177566663",rating:5.0,lat:17.4957606,lng:78.3241392},
+    {id:"e5",name:"Epicenter Consulting Engineers Pvt. Ltd.",cat:"engineer",area:"Downtown Mall, Lakdikapul",phone:"8977752781",rating:4.8,lat:17.404416,lng:78.4607276},
+    {id:"e6",name:"Kantekar Engineers and Consultants",cat:"engineer",area:"Karmanghat Rd, Saroor Nagar",phone:"9493985149",rating:5.0,lat:17.346171,lng:78.5260472}
+  ];
+
+  var CAT_LABEL = {designer:"Interior Designer", architect:"Architect", contractor:"Civil Contractor", engineer:"Structural Engineer"};
+  var CAT_ORDER = ["all","designer","architect","contractor","engineer"];
+
+  // Illustrative examples only — no real client posted these. Clearly badged "Demo" in the UI.
+  var REQUIREMENTS_DEMO = [
+    {id:"req_demo1", name:"Anita R.", cat:"designer", area:"Kondapur", budget:"₹6–9 lakh", desc:"2BHK full interiors — modular kitchen, wardrobes, false ceiling. Ready to start in 3 weeks.", phone:"9000000001", wa:"9000000001", demo:true},
+    {id:"req_demo2", name:"Farhan S.", cat:"contractor", area:"Tolichowki", budget:"Still figuring out", desc:"Duplex renovation — need a civil contractor for structural changes and a bathroom addition.", phone:"9000000002", wa:"9000000002", demo:true}
+  ];
+
+  var LS_KEY_SESSION = "gharguru_session_v1";
+  var LS_KEY_MYLISTING = "gharguru_my_listing_v1";
+  var LS_KEY_MYNEED = "gharguru_my_requirement_v1";
+
+  var state = {
+    session:null,
+    userLoc:null,
+    locStatus:"idle", // idle | locating | on | denied
+    activeCat:"all",
+    query:"",
+    pendingPhone:null,
+    pendingOtp:null,
+    myListing:null,
+    myRequirement:null,
+    browseMode:"specialists", // specialists | requirements
+    postMode:"offer" // offer | need
+  };
+
+  function $(sel){ return document.querySelector(sel); }
+  function $all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  function toast(msg){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._h);
+    t._h = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+
+  function safeGet(key){
+    try{ var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; }catch(e){ return null; }
+  }
+  function safeSet(key,val){
+    try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
+  }
+
+  // ---------------- distance ----------------
+  function haversine(lat1,lon1,lat2,lon2){
+    var R=6371, dLat=(lat2-lat1)*Math.PI/180, dLon=(lon2-lon1)*Math.PI/180;
+    var a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  }
+
+  // ---------------- screens ----------------
+  function showScreen(name){
+    $all(".screen").forEach(function(s){ s.classList.remove("active"); });
+    $("#screen-"+name).classList.add("active");
+    $all(".navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.screen === name); });
+    window.scrollTo(0,0);
+  }
+
+  // ---------------- login flow ----------------
+  function genOtp(){ return String(Math.floor(1000 + Math.random()*9000)).padStart(4,"0"); }
+
+  $("#send-otp-btn").addEventListener("click", function(){
+    var raw = $("#phone-input").value.replace(/\D/g,"");
+    if(raw.length !== 10){ toast("Enter a valid 10-digit mobile number"); return; }
+    state.pendingPhone = raw;
+    state.pendingOtp = genOtp();
+    $("#otp-phone-display").textContent = "+91 "+raw;
+    $("#demo-otp-code").textContent = state.pendingOtp;
+    $("#login-step-phone").style.display = "none";
+    $("#login-step-otp").style.display = "block";
+    $("#otp-input").value = "";
+    $("#otp-input").focus();
+  });
+
+  $("#back-to-phone-btn").addEventListener("click", function(){
+    $("#login-step-otp").style.display = "none";
+    $("#login-step-phone").style.display = "block";
+  });
+
+  $("#verify-otp-btn").addEventListener("click", function(){
+    var entered = $("#otp-input").value.trim();
+    if(entered !== state.pendingOtp){ toast("That code doesn't match — check the demo code above"); return; }
+    $("#login-step-otp").style.display = "none";
+    $("#login-step-profile").style.display = "block";
+  });
+
+  $("#skip-login-btn").addEventListener("click", function(){
+    state.session = {phone:null, name:"Guest", need:"", guest:true};
+    enterApp();
+  });
+
+  $("#finish-login-btn").addEventListener("click", function(){
+    var name = $("#name-input").value.trim() || "Neighbour";
+    var need = $("#need-input").value;
+    state.session = {phone: state.pendingPhone, name: name, need: need, guest:false};
+    safeSet(LS_KEY_SESSION, state.session);
+    enterApp();
+  });
+
+  $("#logout-btn").addEventListener("click", function(){
+    state.session = null;
+    try{ localStorage.removeItem(LS_KEY_SESSION); }catch(e){}
+    $("#bottomnav").style.display = "none";
+    $("#login-step-phone").style.display = "block";
+    $("#login-step-otp").style.display = "none";
+    $("#login-step-profile").style.display = "none";
+    $("#phone-input").value = "";
+    showScreen("login");
+  });
+
+  function enterApp(){
+    $("#bottomnav").style.display = "flex";
+    renderProfile();
+    renderMyListing();
+    renderMyRequirement();
+    renderCats();
+    renderMain();
+    showScreen("home");
+  }
+
+  // ---------------- nav ----------------
+  $all(".navbtn").forEach(function(btn){
+    btn.addEventListener("click", function(){ showScreen(btn.dataset.screen); });
+  });
+
+  // ---------------- browse mode (specialists vs client requirements) ----------------
+  $all("#browse-mode-toggle button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.browseMode = btn.dataset.mode;
+      $all("#browse-mode-toggle button").forEach(function(b){ b.classList.toggle("on", b===btn); });
+      $("#search-input").placeholder = state.browseMode==="requirements" ? "Search client name or area…" : "Search name or area…";
+      renderMain();
+    });
+  });
+
+  function renderMain(){
+    if(state.browseMode === "requirements") renderRequirements();
+    else renderListings();
+  }
+
+  // ---------------- post mode (offer a service vs need work done) ----------------
+  $all("#post-mode-toggle button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.postMode = btn.dataset.mode;
+      $all("#post-mode-toggle button").forEach(function(b){ b.classList.toggle("on", b===btn); });
+      var isOffer = state.postMode === "offer";
+      $("#offer-mode-wrap").style.display = isOffer ? "block" : "none";
+      $("#need-mode-wrap").style.display = isOffer ? "none" : "block";
+      $("#post-heading").textContent = isOffer ? "List your business" : "Post what you need";
+      $("#post-subheading").textContent = isOffer ? "Get discovered by people planning work nearby." : "Tell specialists what you're looking for and let them come to you.";
+      if(!isOffer && state.session && state.session.phone && !$("#need-phone").value){
+        $("#need-phone").value = state.session.phone;
+      }
+    });
+  });
+
+  // ---------------- categories ----------------
+  function renderCats(){
+    var wrap = $("#cats");
+    wrap.innerHTML = "";
+    CAT_ORDER.forEach(function(c){
+      var b = document.createElement("button");
+      b.className = "cat-chip" + (state.activeCat===c ? " on" : "");
+      b.textContent = c==="all" ? "All" : CAT_LABEL[c];
+      b.addEventListener("click", function(){
+        state.activeCat = c;
+        renderCats();
+        renderMain();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  // ---------------- location ----------------
+  $("#loc-btn").addEventListener("click", function(){
+    if(state.locStatus === "on"){
+      state.userLoc = null; state.locStatus = "idle";
+      $("#loc-btn").classList.remove("active");
+      renderMain();
+      return;
+    }
+    if(!navigator.geolocation){ toast("Location isn't available in this browser"); return; }
+    state.locStatus = "locating";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      state.userLoc = {lat:pos.coords.latitude, lng:pos.coords.longitude};
+      state.locStatus = "on";
+      $("#loc-btn").classList.add("active");
+      renderMain();
+    }, function(){
+      state.locStatus = "denied";
+      toast("Couldn't get your location — showing results without distance");
+    }, {timeout:8000});
+  });
+
+  $("#search-input").addEventListener("input", function(){
+    state.query = this.value.trim().toLowerCase();
+    renderMain();
+  });
+
+  // ---------------- listings ----------------
+  function allListings(){
+    var list = SEED.slice();
+    if(state.myListing) list.push(state.myListing);
+    return list;
+  }
+
+  function renderListings(){
+    var wrap = $("#listings");
+    var list = allListings().filter(function(l){
+      if(state.activeCat !== "all" && l.cat !== state.activeCat) return false;
+      if(state.query){
+        var hay = (l.name + " " + l.area).toLowerCase();
+        if(hay.indexOf(state.query) === -1) return false;
+      }
+      return true;
+    });
+
+    list.forEach(function(l){
+      l._dist = state.userLoc ? haversine(state.userLoc.lat, state.userLoc.lng, l.lat, l.lng) : null;
+    });
+    if(state.userLoc){
+      list.sort(function(a,b){ return a._dist - b._dist; });
+    }
+
+    $("#result-count").textContent = list.length + (list.length===1 ? " result" : " results") + (state.userLoc ? " · sorted by distance" : "");
+
+    wrap.innerHTML = "";
+    if(list.length === 0){
+      wrap.innerHTML = '<div class="empty-state"><p class="serif">No matches yet</p><p>Try another area name, or clear the category filter.</p></div>';
+      return;
+    }
+
+    list.forEach(function(l, i){
+      var card = document.createElement("div");
+      card.className = "listing";
+      card.dataset.cat = l.cat;
+      var stars = "★".repeat(Math.round(l.rating)) + "☆".repeat(5-Math.round(l.rating));
+      var waNum = l.wa || l.phone;
+      card.innerHTML =
+        '<div class="listing-top">' +
+          '<div><h3>'+escapeHtml(l.name)+'</h3><span class="cat-tag">'+CAT_LABEL[l.cat].toUpperCase()+'</span></div>' +
+          (l._dist !== null ? '<span class="dist">'+l._dist.toFixed(1)+' km</span>' : '') +
+        '</div>' +
+        '<p class="addr">'+escapeHtml(l.area)+'</p>' +
+        '<p class="rating"><span class="star">'+stars+'</span> '+l.rating.toFixed(1)+'</p>' +
+        '<div class="listing-actions">' +
+          '<a class="call-btn" href="tel:+91'+l.phone+'">Call</a>' +
+          '<a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/91'+waNum+'?text='+encodeURIComponent("Hi, I found you on Ghar Guru and I'm looking for "+CAT_LABEL[l.cat].toLowerCase()+" work in Hyderabad.")+'">WhatsApp</a>' +
+        '</div>';
+      wrap.appendChild(card);
+
+      if(i === 2){
+        var ad = document.createElement("div");
+        ad.className = "ad-slot";
+        ad.textContent = "SPONSORED SLOT · a real ad network placement would render here";
+        wrap.appendChild(ad);
+      }
+    });
+  }
+
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; });
+  }
+
+  // ---------------- client requirements (reverse marketplace: clients posting needs) ----------------
+  function allRequirements(){
+    var list = REQUIREMENTS_DEMO.slice();
+    if(state.myRequirement) list.push(state.myRequirement);
+    return list;
+  }
+
+  function renderRequirements(){
+    var wrap = $("#listings");
+    var list = allRequirements().filter(function(r){
+      if(state.activeCat !== "all" && r.cat !== state.activeCat) return false;
+      if(state.query){
+        var hay = (r.name + " " + r.area).toLowerCase();
+        if(hay.indexOf(state.query) === -1) return false;
+      }
+      return true;
+    });
+
+    $("#result-count").textContent = list.length + (list.length===1 ? " requirement" : " requirements") + " posted by clients";
+
+    wrap.innerHTML = "";
+    if(list.length === 0){
+      wrap.innerHTML = '<div class="empty-state"><p class="serif">No requirements yet</p><p>When a client posts what they need, it will show up here.</p></div>';
+      return;
+    }
+
+    list.forEach(function(r, i){
+      var card = document.createElement("div");
+      card.className = "listing is-need";
+      card.innerHTML =
+        '<div class="listing-top">' +
+          '<div><h3>'+escapeHtml(r.name)+(r.demo ? '<span class="demo-badge">DEMO</span>' : '<span class="need-badge">YOUR POST</span>')+'</h3>' +
+          '<span class="cat-tag">NEEDS '+CAT_LABEL[r.cat].toUpperCase()+'</span></div>' +
+        '</div>' +
+        '<p class="addr">'+escapeHtml(r.area)+'</p>' +
+        (r.budget ? '<p class="budget">Budget: '+escapeHtml(r.budget)+'</p>' : '') +
+        '<p class="desc-line">'+escapeHtml(r.desc||"")+'</p>' +
+        '<div class="listing-actions">' +
+          '<a class="call-btn" href="tel:+91'+r.phone+'">Call</a>' +
+          '<a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/91'+(r.wa||r.phone)+'?text='+encodeURIComponent("Hi "+r.name+", I saw your requirement on Ghar Guru for "+CAT_LABEL[r.cat].toLowerCase()+" work in "+r.area+".")+'">WhatsApp</a>' +
+        '</div>';
+      wrap.appendChild(card);
+
+      if(i === 2){
+        var ad = document.createElement("div");
+        ad.className = "ad-slot";
+        ad.textContent = "SPONSORED SLOT · a real ad network placement would render here";
+        wrap.appendChild(ad);
+      }
+    });
+  }
+
+  function renderMyRequirement(){
+    var slot = $("#my-requirement-slot");
+    var formWrap = $("#need-form-wrap");
+    if(state.myRequirement){
+      var r = state.myRequirement;
+      slot.innerHTML =
+        '<div class="my-listing-card">' +
+          '<span class="badge-live">LIVE ON THIS DEVICE</span>' +
+          '<h3 style="margin:0 0 4px;">Needs '+CAT_LABEL[r.cat]+'</h3>' +
+          '<p style="margin:0 0 2px;color:var(--slate);font-size:.86rem;">'+escapeHtml(r.area)+(r.budget ? ' · '+escapeHtml(r.budget) : '')+'</p>' +
+          '<p style="margin:8px 0 2px;font-size:.85rem;">'+escapeHtml(r.desc||"")+'</p>' +
+          '<p class="mono" style="margin:10px 0 14px;font-size:.85rem;">+91 '+r.phone+'</p>' +
+          '<button class="btn btn-ghost" id="remove-need-btn">Take down this requirement</button>' +
+        '</div>';
+      formWrap.style.display = "none";
+      $("#remove-need-btn").addEventListener("click", function(){
+        state.myRequirement = null;
+        try{ localStorage.removeItem(LS_KEY_MYNEED); }catch(e){}
+        renderMyRequirement();
+        if(state.browseMode==="requirements") renderRequirements();
+        toast("Requirement taken down");
+      });
+    } else {
+      slot.innerHTML = "";
+      formWrap.style.display = "block";
+    }
+  }
+
+  $("#save-need-btn").addEventListener("click", function(){
+    var name = $("#need-name").value.trim() || (state.session && state.session.name) || "A Ghar Guru user";
+    var cat = $("#need-cat").value;
+    var area = $("#need-area").value.trim();
+    var budget = $("#need-budget").value.trim();
+    var desc = $("#need-desc").value.trim();
+    var phone = $("#need-phone").value.replace(/\D/g,"");
+    if(!area || !desc || phone.length !== 10){ toast("Add your area, a short description, and a valid 10-digit phone number"); return; }
+    var req = {
+      id:"need_"+Date.now(), name:name, cat:cat, area:area, budget:budget, desc:desc,
+      phone:phone, wa:phone, demo:false
+    };
+    state.myRequirement = req;
+    safeSet(LS_KEY_MYNEED, req);
+    renderMyRequirement();
+    if(state.browseMode==="requirements") renderRequirements();
+    toast("Requirement posted — visible under \"Client requirements\" on this device");
+  });
+
+  // ---------------- add listing ----------------
+  function renderMyListing(){
+    var slot = $("#my-listing-slot");
+    var formWrap = $("#add-form-wrap");
+    if(state.myListing){
+      slot.innerHTML =
+        '<div class="my-listing-card">' +
+          '<span class="badge-live">LIVE ON THIS DEVICE</span>' +
+          '<h3 style="margin:0 0 4px;">'+escapeHtml(state.myListing.name)+'</h3>' +
+          '<p style="margin:0 0 2px;color:var(--slate);font-size:.86rem;">'+CAT_LABEL[state.myListing.cat]+' · '+escapeHtml(state.myListing.area)+'</p>' +
+          '<p class="mono" style="margin:10px 0 14px;font-size:.85rem;">+91 '+state.myListing.phone+'</p>' +
+          '<button class="btn btn-ghost" id="remove-listing-btn">Remove listing</button>' +
+        '</div>';
+      formWrap.style.display = "none";
+      $("#remove-listing-btn").addEventListener("click", function(){
+        state.myListing = null;
+        try{ localStorage.removeItem(LS_KEY_MYLISTING); }catch(e){}
+        renderMyListing();
+        renderListings();
+        toast("Listing removed");
+      });
+    } else {
+      slot.innerHTML = "";
+      formWrap.style.display = "block";
+    }
+  }
+
+  $("#save-listing-btn").addEventListener("click", function(){
+    var name = $("#biz-name").value.trim();
+    var area = $("#biz-area").value.trim();
+    var phone = $("#biz-phone").value.replace(/\D/g,"");
+    var wa = $("#biz-wa").value.replace(/\D/g,"");
+    var cat = $("#biz-cat").value;
+    if(!name || !area || phone.length !== 10){ toast("Add a name, area, and a valid 10-digit phone number"); return; }
+    var listing = {
+      id: "mine_"+Date.now(),
+      name: name, cat: cat, area: area, phone: phone,
+      wa: wa.length===10 ? wa : phone,
+      desc: $("#biz-desc").value.trim(),
+      rating: 5.0,
+      lat: (state.userLoc ? state.userLoc.lat : 17.385) + (Math.random()-0.5)*0.01,
+      lng: (state.userLoc ? state.userLoc.lng : 78.4867) + (Math.random()-0.5)*0.01
+    };
+    state.myListing = listing;
+    safeSet(LS_KEY_MYLISTING, listing);
+    renderMyListing();
+    renderListings();
+    toast("Listing published on this device");
+  });
+
+  // ---------------- profile ----------------
+  function renderProfile(){
+    var s = state.session;
+    if(!s) return;
+    $("#profile-initial").textContent = (s.name||"?").charAt(0).toUpperCase();
+    $("#profile-name").textContent = s.name;
+    $("#profile-phone").textContent = s.phone ? "+91 "+s.phone : "Not signed in with a phone";
+    $("#profile-need").textContent = s.need ? CAT_LABEL[s.need] : "Not set";
+    $("#profile-wa").textContent = s.phone ? "On for this number" : "Off";
+  }
+
+  // ---------------- boot ----------------
+  function boot(){
+    var existing = safeGet(LS_KEY_SESSION);
+    var mine = safeGet(LS_KEY_MYLISTING);
+    var mineNeed = safeGet(LS_KEY_MYNEED);
+    if(mine) state.myListing = mine;
+    if(mineNeed) state.myRequirement = mineNeed;
+    if(existing){
+      state.session = existing;
+      enterApp();
+    }
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
